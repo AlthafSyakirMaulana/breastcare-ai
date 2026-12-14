@@ -1,123 +1,90 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #0f172a;
-  --primary: #ec4899;
-  --primary-dark: #db2777;
-  --secondary: #8b5cf6;
-  --accent: #06b6d4;
+/*
+  BERSERI design tokens.
+  Paper and plum ink, one raspberry accent, clinical status colours,
+  and the four map colours from the regional priority map.
+  Every colour used in the UI comes from here.
+*/
+@theme {
+  --color-paper: #f4f2f3;
+  --color-surface: #ffffff;
+  --color-ink: #241a20;
+  --color-muted: #6b5f66;
+  --color-line: #e2dcdf;
+  --color-line-strong: #cfc6cb;
+
+  --color-rose: #a3264e;
+  --color-rose-deep: #861c3f;
+  --color-rose-wash: #f6e8ed;
+
+  --color-screen: #18131a;
+  --color-screen-2: #241c27;
+  --color-screen-line: #4a3f4d;
+  --color-screen-text: #d9d0d6;
+
+  --color-normal: #2c7a57;
+  --color-normal-wash: #e6f2ec;
+  --color-jinak: #9c5f0c;
+  --color-jinak-wash: #fbf0de;
+  --color-ganas: #b42335;
+  --color-ganas-wash: #f9e5e7;
+
+  --color-p0: #c0392b;
+  --color-p1: #ee9461;
+  --color-p2: #f5d98a;
+  --color-p3: #fbefd0;
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-html {
-  scroll-behavior: smooth;
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01";
+  text-rendering: optimizeLegibility;
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #ec4899, #8b5cf6, #06b6d4);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+::selection {
+  background: var(--color-rose-wash);
+  color: var(--color-ink);
 }
 
-.gradient-bg {
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-rose);
+  outline-offset: 2px;
 }
 
-.gradient-bg-full {
-  background: linear-gradient(135deg, #fdf2f8, #f5f3ff, #ecfeff);
+.num {
+  font-variant-numeric: tabular-nums;
 }
 
-.card-gradient {
-  background: linear-gradient(135deg, #ffffff, #fdf2f8);
+/* The one motion moment: a scan line sweeping the image while the model works. */
+@keyframes scan-sweep {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
 }
 
-.hero-gradient {
-  background: linear-gradient(135deg, #fdf2f8 0%, #f5f3ff 50%, #ecfeff 100%);
+.scan-sweep {
+  animation: scan-sweep 1.6s linear infinite;
 }
 
-.glow-pink {
-  box-shadow: 0 0 30px rgba(236, 72, 153, 0.3), 0 0 60px rgba(236, 72, 153, 0.1);
-}
-
-.glow-purple {
-  box-shadow: 0 0 30px rgba(139, 92, 246, 0.3), 0 0 60px rgba(139, 92, 246, 0.1);
-}
-
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-20px); }
-}
-
-@keyframes pulse-soft {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.7; }
-}
-
-@keyframes slide-up {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes scale-in {
-  from { opacity: 0; transform: scale(0.9); }
-  to { opacity: 1; transform: scale(1); }
-}
-
-.animate-float {
-  animation: float 6s ease-in-out infinite;
-}
-
-.animate-float-delayed {
-  animation: float 6s ease-in-out 2s infinite;
-}
-
-.animate-pulse-soft {
-  animation: pulse-soft 3s ease-in-out infinite;
-}
-
-.animate-slide-up {
-  animation: slide-up 0.6s ease-out forwards;
-}
-
-.animate-fade-in {
-  animation: fade-in 0.6s ease-out forwards;
-}
-
-.animate-scale-in {
-  animation: scale-in 0.4s ease-out forwards;
-}
-
-.stagger-1 { animation-delay: 0.1s; }
-.stagger-2 { animation-delay: 0.2s; }
-.stagger-3 { animation-delay: 0.3s; }
-.stagger-4 { animation-delay: 0.4s; }
-.stagger-5 { animation-delay: 0.5s; }
-.stagger-6 { animation-delay: 0.6s; }
-
-.file-input-hidden::-webkit-file-upload-button {
-  visibility: hidden;
-}
-
-.file-input-hidden::before {
-  content: '';
-  display: inline;
+@media (prefers-reduced-motion: reduce) {
+  .scan-sweep {
+    animation: none;
+    opacity: 0;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }
